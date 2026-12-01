@@ -222,6 +222,9 @@ eval "$(~/.local/bin/mise activate zsh)"
 export EDITOR=nvim
 export VISUAL=nvim
 
+# Project picker: pj [initial search text]. Resolve through the ~/.zshrc symlink.
+source "${${(%):-%x}:A:h}/pj.zsh"
+
 # Start or attach to the home session when opening Ghostty.
 # Leave tmux panes and Neovim terminals alone to avoid nested sessions.
 if [[ -o interactive &&
