@@ -49,7 +49,7 @@ underscores. New sessions open four windows at the project root:
 
 | Window | Command |
 | --- | --- |
-| `nvim` (selected first) | `nvim .` |
+| `nvim` (selected first) | `nvim .` with a terminal pane below (10 rows high) |
 | `claude` | `claude` |
 | `codex` | `codex` |
 | `shell` | Empty shell |
