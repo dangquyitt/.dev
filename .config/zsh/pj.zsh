@@ -69,9 +69,19 @@ pj() {
     session=${session//[.:]/_}
 
     if ! command tmux has-session -t "=$session" 2>/dev/null; then
+        # Match the terminal before splitting so attaching does not scale the
+        # bottom pane away from its initial 10-row height.
+        local -a session_size
+        if [[ -n "$TMUX" ]]; then
+            session_size=(-x - -y -)
+        else
+            session_size=(-x "${COLUMNS:-80}" -y "${LINES:-24}")
+        fi
         first_window=$(command tmux new-session -d -P -F '#{window_id}' \
-            -s "$session" -n nvim -c "$dir") || return
+            "${session_size[@]}" -s "$session" -n nvim -c "$dir") || return
         command tmux send-keys -t "$first_window" 'nvim .' Enter || return
+        command tmux split-window -v -d -l 10 \
+            -t "$first_window" -c "$dir" || return
 
         window=$(command tmux new-window -d -P -F '#{window_id}' \
             -t "=$session:" -n claude -c "$dir") || return
