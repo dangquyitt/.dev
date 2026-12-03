@@ -2,6 +2,7 @@
 
 -- Leader key
 vim.g.mapleader = " "
+vim.g.maplocalleader = " "
 
 -- Appearance
 vim.opt.number = true
@@ -87,6 +88,12 @@ vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Telescope find f
 vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Telescope live grep" })
 vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Telescope buffers" })
 vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
+
+-- Grug Far: project-wide search and replace (also prefill from visual selection)
+vim.pack.add({ "https://github.com/MagicDuck/grug-far.nvim" })
+require("grug-far").setup({})
+vim.keymap.set("n", "<leader>sr", "<cmd>GrugFar<CR>", { desc = "Search and replace" })
+vim.keymap.set("x", "<leader>sr", ":GrugFar<CR>", { desc = "Search and replace selection" })
 
 -- Oil: file explorer
 vim.pack.add({ "https://github.com/stevearc/oil.nvim" })
