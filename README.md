@@ -2,11 +2,30 @@
 
 Dotfiles for macOS and Linux: Neovim, Ghostty, mise, tmux, zsh.
 
+## Prerequisites
+
+- [Git](https://github.com/git/git), Bash, [Zsh](https://github.com/zsh-users/zsh)
+- [curl](https://github.com/curl/curl), tar, gzip, unzip
+- Make, Clang or GCC
+- [mise](https://github.com/jdx/mise)
+- [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh), [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions), [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting)
+- [Tmux Plugin Manager (TPM)](https://github.com/tmux-plugins/tpm)
+- [Ghostty](https://github.com/ghostty-org/ghostty), [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) 3.3+ (optional)
+
 ## Install
 
 ```sh
 git clone https://github.com/dangquyitt/.dev.git ~/.dev && ~/.dev/install.sh
+mise install
 ```
+
+Once Neovim downloads [telescope-fzf-native.nvim](https://github.com/nvim-telescope/telescope-fzf-native.nvim), run `make` in the plugin directory and restart Neovim.
+
+In Neovim, open `:Mason` and install the formatters you need (`stylua`, `goimports`, `jq` or `prettierd`).
+
+Claude Code and Codex may prompt for sign-in on first use. For [GitHub Copilot](https://github.com/github/copilot.vim), run `:Copilot setup` in Neovim.
+
+## Config links
 
 The script symlinks `ghostty`, `mise`, `nvim` and `tmux` from the repo's `.config/` into `~/.config/`
 (or `$XDG_CONFIG_HOME` if set), and `zshrc` into `~/.zshrc`:
@@ -55,8 +74,7 @@ underscores. New sessions open four windows at the project root:
 | `shell` | Empty shell |
 
 Selecting an existing session returns to it without adding windows or restarting
-apps. Requires `fd`, `fzf`, and `tmux`, plus `nvim`, `claude`, and `codex` on `PATH`
-to run the corresponding apps.
+apps.
 
 To limit the search, set the roots in your zsh configuration or current terminal:
 
@@ -69,7 +87,7 @@ Use `unset PJ_ROOTS` to restore searching from `/`.
 ## Update
 
 ```sh
-cd ~/.dev && git pull
+cd ~/.dev && git pull && ./install.sh && mise install
 ```
 
 Since `~/.config/*` and `~/.zshrc` point straight into the repo, every config edit lives in the repo — just commit and push.
@@ -77,7 +95,8 @@ Since `~/.config/*` and `~/.zshrc` point straight into the repo, every config ed
 ## Uninstall
 
 ```sh
-rm ~/.config/nvim ~/.config/ghostty ~/.config/mise ~/.config/tmux ~/.zshrc
+config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
+rm "$config_home/nvim" "$config_home/ghostty" "$config_home/mise" "$config_home/tmux" ~/.zshrc
 ```
 
 Then rename the `.bak.*` backups back if you want your old configs restored.
