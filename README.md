@@ -8,7 +8,7 @@ Dotfiles for macOS and Linux: Neovim, Ghostty, mise, tmux, zsh.
 - [curl](https://github.com/curl/curl), tar, gzip, unzip
 - Make, Clang or GCC
 - [mise](https://github.com/jdx/mise)
-- [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh), [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions), [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting)
+- [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh)
 - [Tmux Plugin Manager (TPM)](https://github.com/tmux-plugins/tpm)
 - [Ghostty](https://github.com/ghostty-org/ghostty), [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) 3.3+ (optional)
 
