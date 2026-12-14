@@ -4,4 +4,6 @@ lua = "5.5.1"
 rust = "1.99.1"
 node = "26.12.1"
 python = "3.15.1"
+java = ["temurin-21", "temurin-25"]
+maven = "3.9.16"
 

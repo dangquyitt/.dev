@@ -212,6 +212,7 @@ vim.keymap.set("n", "<Leader>g", "<cmd>LazyGit<CR>", { desc = "Open LazyGit" })
 vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter" })
 require("nvim-treesitter").install({
 	"rust",
+	"java",
 	"javascript",
 	"go",
 	"typescript",
@@ -226,6 +227,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	pattern = {
 		"go",
 		"rust",
+		"java",
 		"javascript",
 		"javascriptreact",
 		"typescript",
@@ -306,6 +308,7 @@ local servers = {
 	jsonls = {},
 	yamlls = {},
 	taplo = {},
+	jdtls = { cmd_env = { JAVA_HOME = vim.fn.expand("~/.local/share/mise/installs/java/temurin-25") } },
 }
 for name, opts in pairs(servers) do
 	vim.lsp.config(name, opts)
