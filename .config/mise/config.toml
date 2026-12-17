@@ -2,7 +2,7 @@
 # Prefer the pinned CLI over any copy in ~/.cargo/bin.
 tree-sitter = "0.27.2"
 
-go = "1.27.3"
+go = "1.27.5"
 lua = "5.5.1"
 rust = "1.99.1"
 node = "26.12.1"
