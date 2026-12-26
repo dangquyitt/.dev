@@ -44,6 +44,18 @@ The script symlinks `ghostty`, `mise`, `nvim` and `tmux` from the repo's `.confi
 - To add a new tool: create `.config/<name>/` in the repo, add `<name>` to `CONFIGS` in `install.sh`, then re-run it.
   For a file that lives in `$HOME` (like `.zshrc`), add `"<path in repo>:<path under $HOME>"` to `HOME_LINKS` instead.
 
+## Ghostty presets
+
+Presets in `.config/ghostty/presets/` are off by default. To turn one on for this machine only,
+name it in the Git-ignored `local` file, then press Cmd+R in Ghostty:
+
+```bash
+echo 'config-file = presets/christmas' > ~/.config/ghostty/local
+```
+
+Delete `local` and reload to turn it off. The `christmas` preset adds drifting snowflakes behind the text
+while the window is focused.
+
 ## Project sessions
 
 `pj` opens a Git project in tmux. It loads automatically in new zsh terminals.

@@ -3,6 +3,8 @@ const int LAYERS = 6;
 const int CRYSTAL_FROM_LAYER = 3;
 const float FALL_SPEED = 0.012;
 const float SNOW_OPACITY = 0.32;
+const float FOCUS_FADE_SECONDS = 1.5;
+const float SCENE_VARIETY_SECONDS = 600.0;
 const vec3 SNOW_COLOR = vec3(0.85, 0.90, 1.0);
 
 float hash(vec2 p) {
@@ -33,16 +35,16 @@ float crystal(vec2 p, float radius, float blur) {
     return 1.0 - smoothstep(0.035, 0.035 + edge, d);
 }
 
-float snowLayer(vec2 uv, int index, float pixel) {
+float snowLayer(vec2 uv, int index, float pixel, float time) {
     float depth = float(index) / float(LAYERS - 1);
     float cells = mix(16.0, 4.5, depth);
     float seed = float(index) * 17.0;
 
     vec2 p = uv * cells;
-    p.x += seed + sin(iTime * 0.12 + seed) * 0.4;
+    p.x += seed + sin(time * 0.12 + seed) * 0.4;
     float column = floor(p.x);
     float speed = FALL_SPEED * mix(0.45, 1.3, depth) * mix(0.8, 1.2, hash(vec2(column, seed)));
-    p.y -= iTime * speed * cells;
+    p.y -= time * speed * cells;
     p.y += hash(vec2(column, seed + 5.0)) * 10.0;
 
     vec2 cell = vec2(column, floor(p.y));
@@ -52,7 +54,7 @@ float snowLayer(vec2 uv, int index, float pixel) {
     }
 
     float phase = hash(cell + seed + 7.0) * TAU;
-    vec2 drift = vec2(0.16 * sin(iTime * 0.45 + phase), 0.09 * sin(iTime * 0.7 + phase * 2.0));
+    vec2 drift = vec2(0.16 * sin(time * 0.45 + phase), 0.09 * sin(time * 0.7 + phase * 2.0));
     vec2 center = vec2(0.5, mix(0.40, 0.60, hash(cell + seed + 3.0))) + drift;
     vec2 local = fract(p) - center;
     float blur = 2.0 * pixel * cells;
@@ -63,22 +65,35 @@ float snowLayer(vec2 uv, int index, float pixel) {
         return brightness * (1.0 - smoothstep(radius * 0.3, radius + blur, length(local)));
     }
 
-    float spin = iTime * mix(-0.25, 0.25, hash(cell + seed + 13.0)) + phase;
+    float radius = mix(0.10, 0.17, hash(cell + seed + 11.0));
+    if (length(local) > radius * 1.1 + blur) {
+        return 0.0;
+    }
+
+    float spin = time * mix(-0.25, 0.25, hash(cell + seed + 13.0)) + phase;
     local = mat2(cos(spin), -sin(spin), sin(spin), cos(spin)) * local;
-    return brightness * crystal(local, mix(0.10, 0.17, hash(cell + seed + 11.0)), blur);
+    return brightness * crystal(local, radius, blur);
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec4 terminal = texture(iChannel0, fragCoord / iResolution.xy);
-    vec2 uv = fragCoord / iResolution.y;
-    float pixel = 1.0 / iResolution.y;
-
-    float snow = 0.0;
-    for (int i = 0; i < LAYERS; i++) {
-        snow = max(snow, snowLayer(uv, i, pixel));
-    }
+    fragColor = terminal;
 
     float luminance = dot(terminal.rgb, vec3(0.2126, 0.7152, 0.0722));
     float behindText = 1.0 - smoothstep(0.18, 0.36, luminance);
-    fragColor = vec4(mix(terminal.rgb, SNOW_COLOR, snow * SNOW_OPACITY * behindText), terminal.a);
+    float focusedSeconds = iTime - iTimeFocus;
+    float focusFade = iFocus > 0 ? smoothstep(0.0, FOCUS_FADE_SECONDS, focusedSeconds) : 0.0;
+    float opacity = SNOW_OPACITY * behindText * focusFade;
+    if (opacity <= 0.0) {
+        return;
+    }
+
+    vec2 uv = fragCoord / iResolution.y;
+    float pixel = 1.0 / iResolution.y;
+    float time = focusedSeconds + mod(iTimeFocus, SCENE_VARIETY_SECONDS);
+    float snow = 0.0;
+    for (int i = 0; i < LAYERS; i++) {
+        snow = max(snow, snowLayer(uv, i, pixel, time));
+    }
+    fragColor.rgb = mix(terminal.rgb, SNOW_COLOR, snow * opacity);
 }
