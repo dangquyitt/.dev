@@ -2,6 +2,8 @@
 
 Dotfiles for macOS and Linux: Neovim, Ghostty, mise, tmux, zsh.
 
+![Opening this repo with pj, then Neovim, Claude Code and Codex in tmux, with the Christmas snowfall preset](assets/demo.webp)
+
 ## Prerequisites
 
 - [Git](https://github.com/git/git), Bash, [Zsh](https://github.com/zsh-users/zsh)
