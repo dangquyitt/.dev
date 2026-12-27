@@ -126,3 +126,9 @@ if [[ -o interactive &&
       -z "$NVIM" ]] && command -v tmux >/dev/null 2>&1; then
     tmux new-session -A -s home -c "$HOME"
 fi
+# >>> halte >>>
+case "$PATH" in
+  "${HALTE_HOME:-$HOME/.halte}/shims"|"${HALTE_HOME:-$HOME/.halte}/shims:"*) ;;
+  *) export PATH="${HALTE_HOME:-$HOME/.halte}/shims:$PATH" ;;
+esac
+# <<< halte <<<
