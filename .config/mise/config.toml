@@ -21,3 +21,9 @@ codex = "latest"
 # Search and Git
 ripgrep = "latest"
 lazygit = "latest"
+
+# Halte
+"github:dangquyitt/halte" = "latest"
+
+[settings]
+minimum_release_age = "0s"
