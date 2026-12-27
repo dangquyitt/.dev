@@ -1,6 +1,6 @@
 [tools]
 # Prefer the pinned CLI over any copy in ~/.cargo/bin.
-tree-sitter = "0.27.2"
+tree-sitter = "latest"
 
 go = "1.27.5"
 lua = "5.5.1"
@@ -8,16 +8,16 @@ rust = "1.99.1"
 node = "26.12.1"
 python = "3.15.1"
 java = ["temurin-21", "temurin-25"]
-maven = "3.9.16"
+maven = "latest"
 
 # Project sessions (pj)
-tmux = "3.8a"
-fd = "10.5.2"
-fzf = "0.75.0"
-neovim = "0.13.0"
+tmux = "latest"
+fd = "latest"
+fzf = "latest"
+neovim = "latest"
 claude-code = "latest"
 codex = "latest"
 
 # Search and Git
-ripgrep = "16.0.0"
-lazygit = "0.68.0"
+ripgrep = "latest"
+lazygit = "latest"
