@@ -282,6 +282,7 @@ vim.diagnostic.config({ virtual_text = true })
 -- Mason: install and manage language servers and developer tools
 vim.pack.add({ "https://github.com/mason-org/mason.nvim" })
 require("mason").setup()
+vim.keymap.set("n", "<leader>cm", "<cmd>Mason<CR>", { desc = "Mason" })
 
 local servers = {
 	lua_ls = {
