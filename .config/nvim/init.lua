@@ -57,6 +57,9 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv")
 vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv")
 
+-- New empty buffer
+vim.keymap.set("n", "<leader>fn", "<cmd>enew<CR>", { desc = "New file" })
+
 -- [[ Plugins: theme ]]
 
 -- Catppuccin: editor color theme
