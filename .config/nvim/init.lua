@@ -89,7 +89,9 @@ vim.keymap.set("n", "<leader>fg", builtin.git_files, { desc = "Telescope find gi
 vim.keymap.set("n", "<leader>sg", builtin.live_grep, { desc = "Telescope live grep" })
 vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Telescope buffers" })
 vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
+vim.keymap.set("n", "<leader>sd", builtin.diagnostics, { desc = "Telescope diagnostics" })
 vim.keymap.set("n", "<leader>gs", builtin.git_status, { desc = "Telescope git status" })
+vim.keymap.set("n", "<leader>gl", builtin.git_commits, { desc = "Telescope git log" })
 
 -- Grug Far: project-wide search and replace (also prefill from visual selection)
 vim.pack.add({ "https://github.com/MagicDuck/grug-far.nvim" })
