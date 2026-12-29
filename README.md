@@ -12,13 +12,20 @@ Dotfiles for macOS and Linux: Neovim, Ghostty, mise, tmux, zsh.
 
 ## Install
 
-Requires Git, Zsh, curl, unzip, Make, a C compiler, [mise](https://github.com/jdx/mise),
-[Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh) and [TPM](https://github.com/tmux-plugins/tpm).
+Requires Git, Zsh, curl, unzip, Make, a C compiler, [mise](https://github.com/jdx/mise)
+and [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh).
 Optional: [Ghostty](https://github.com/ghostty-org/ghostty) and a [Nerd Font](https://github.com/ryanoasis/nerd-fonts) 3.3+.
 
 ```sh
 git clone https://github.com/dangquyitt/.dev.git ~/.dev && ~/.dev/install.sh
 mise install
+```
+
+Open a new shell, then install the tmux plugins with [TPM](https://github.com/tmux-plugins/tpm):
+
+```sh
+git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
+~/.config/tmux/plugins/tpm/bin/install_plugins
 ```
 
 In Neovim, run `make` in the `telescope-fzf-native.nvim` plugin directory, then install formatters from `:Mason`.
