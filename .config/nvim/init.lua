@@ -85,9 +85,11 @@ require("telescope").setup({
 require("telescope").load_extension("fzf")
 local builtin = require("telescope.builtin")
 vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Telescope find files" })
-vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Telescope live grep" })
+vim.keymap.set("n", "<leader>fg", builtin.git_files, { desc = "Telescope find git files" })
+vim.keymap.set("n", "<leader>sg", builtin.live_grep, { desc = "Telescope live grep" })
 vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Telescope buffers" })
 vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
+vim.keymap.set("n", "<leader>gs", builtin.git_status, { desc = "Telescope git status" })
 
 -- Grug Far: project-wide search and replace (also prefill from visual selection)
 vim.pack.add({ "https://github.com/MagicDuck/grug-far.nvim" })
@@ -202,9 +204,9 @@ require("gitsigns").setup({
 	end,
 })
 
--- LazyGit: open the Git terminal interface with <leader>g
+-- LazyGit: open the Git terminal interface with <leader>gg
 vim.pack.add({ { src = "https://github.com/kdheepak/lazygit.nvim" } })
-vim.keymap.set("n", "<Leader>g", "<cmd>LazyGit<CR>", { desc = "Open LazyGit" })
+vim.keymap.set("n", "<leader>gg", "<cmd>LazyGit<CR>", { desc = "Open LazyGit" })
 
 -- [[ Plugins: syntax & context ]]
 
