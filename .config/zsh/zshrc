@@ -24,8 +24,8 @@ source <(fzf --zsh)
 export EDITOR=nvim
 export VISUAL=nvim
 
-# n: open Neovim in the current directory, or n <file>
-n() { nvim "${@:-.}" }
+# v: open Neovim in the current directory, or v <file>
+v() { nvim "${@:-.}" }
 
 # pj: project picker, pj [initial search text]. Resolve through the ~/.zshrc symlink.
 source "${${(%):-%x}:A:h}/pj.zsh"
