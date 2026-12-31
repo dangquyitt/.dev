@@ -1,2 +1,0 @@
-custom-shader = ../shaders/snowfall.glsl
-custom-shader-animation = true
