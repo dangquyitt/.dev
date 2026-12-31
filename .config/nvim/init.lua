@@ -233,10 +233,6 @@ require("gitsigns").setup({
 	end,
 })
 
--- LazyGit: open the Git terminal interface with <leader>gg
-vim.pack.add({ { src = "https://github.com/kdheepak/lazygit.nvim" } })
-vim.keymap.set("n", "<leader>gg", "<cmd>LazyGit<CR>", { desc = "Open LazyGit" })
-
 -- [[ Plugins: syntax & context ]]
 
 -- Treesitter: install syntax parsers and enable highlighting
@@ -430,15 +426,20 @@ vim.pack.add({
 })
 require("render-markdown").setup({})
 
--- [[ Plugins: images & indent guides ]]
+-- [[ Plugins: images, indent guides & LazyGit ]]
 
--- Snacks: show images in image files and Markdown, and indent guides in code.
+-- Snacks: show images in image files and Markdown, indent guides in code,
+-- and LazyGit with <leader>gg.
 -- Image formats other than PNG need ImageMagick.
 vim.pack.add({ "https://github.com/folke/snacks.nvim" })
 require("snacks").setup({
 	image = { enabled = true },
 	indent = { enabled = true },
+	lazygit = { enabled = true },
 })
+vim.keymap.set("n", "<leader>gg", function()
+	Snacks.lazygit()
+end, { desc = "Open LazyGit" })
 
 -- [[ Plugins: statusline ]]
 
