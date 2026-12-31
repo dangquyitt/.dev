@@ -12,8 +12,7 @@ Dotfiles for macOS and Linux: Neovim, Ghostty, mise, tmux, zsh.
 
 ## Install
 
-Requires Git, Zsh, curl, unzip, Make, a C compiler, [mise](https://github.com/jdx/mise)
-and [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh).
+Requires Git, Zsh, curl, unzip, Make, a C compiler and [mise](https://github.com/jdx/mise).
 Optional: [Ghostty](https://github.com/ghostty-org/ghostty) and a [Nerd Font](https://github.com/ryanoasis/nerd-fonts) 3.3+.
 
 ```sh
@@ -52,8 +51,7 @@ cd ~/.dev && git pull && ./install.sh && mise install && mise upgrade
 ## Uninstall
 
 ```sh
-config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
-rm "$config_home/nvim" "$config_home/ghostty" "$config_home/mise" "$config_home/tmux" ~/.zshrc
+~/.dev/uninstall.sh
 ```
 
-Rename the `.bak.*` files back to restore your old configs.
+Removes the symlinks and restores the newest `.bak.*` backup of each config.
