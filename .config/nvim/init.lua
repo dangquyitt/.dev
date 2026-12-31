@@ -426,16 +426,17 @@ vim.pack.add({
 })
 require("render-markdown").setup({})
 
--- [[ Plugins: images, indent guides & LazyGit ]]
+-- [[ Plugins: images, indent guides, LazyGit & word highlights ]]
 
 -- Snacks: show images in image files and Markdown, indent guides in code,
--- and LazyGit with <leader>gg.
+-- LazyGit with <leader>gg, and highlight other uses of the word under the cursor.
 -- Image formats other than PNG need ImageMagick.
 vim.pack.add({ "https://github.com/folke/snacks.nvim" })
 require("snacks").setup({
 	image = { enabled = true },
 	indent = { enabled = true },
 	lazygit = { enabled = true },
+	words = { enabled = true },
 })
 vim.keymap.set("n", "<leader>gg", function()
 	Snacks.lazygit()
