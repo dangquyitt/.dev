@@ -5,3 +5,7 @@ keybind = super+v=paste_from_clipboard
 keybind = super+c=copy_to_clipboard
 font-size = 12
 config-file = ?local
+
+# Title bar shows only the window buttons: no text or folder icon
+title = " "
+macos-titlebar-proxy-icon = hidden
