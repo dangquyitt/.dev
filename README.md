@@ -2,7 +2,7 @@
 
 Dotfiles for macOS and Linux: Neovim, Ghostty, mise, tmux, zsh.
 
-![Opening a project with pj, then Neovim, Claude Code and Codex in tmux](assets/demo.webp)
+https://github.com/user-attachments/assets/58e4987d-3763-40c8-99d6-b6e209f8e85e
 
 ## Features
 
