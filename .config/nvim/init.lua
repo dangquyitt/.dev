@@ -60,6 +60,29 @@ vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv")
 -- New empty buffer
 vim.keymap.set("n", "<leader>fn", "<cmd>enew<CR>", { desc = "New file" })
 
+-- [[ Plugins: build hooks ]]
+
+-- Run a plugin's build step after vim.pack installs or updates it.
+-- Stays above the first vim.pack.add() so it also runs on a fresh install.
+vim.api.nvim_create_autocmd("PackChanged", {
+	callback = function(ev)
+		local name, kind = ev.data.spec.name, ev.data.kind
+
+		-- telescope-fzf-native: compile the native sorter with make
+		if name == "telescope-fzf-native.nvim" and (kind == "install" or kind == "update") then
+			vim.system({ "make" }, { cwd = ev.data.path }):wait()
+		end
+
+		-- nvim-treesitter: parsers must be updated whenever the plugin is
+		if name == "nvim-treesitter" and kind == "update" then
+			if not ev.data.active then
+				vim.cmd.packadd("nvim-treesitter")
+			end
+			vim.cmd("TSUpdate")
+		end
+	end,
+})
+
 -- [[ Plugins: theme ]]
 
 -- Catppuccin: editor color theme
@@ -420,3 +443,7 @@ require("lualine").setup()
 
 -- Vim Tmux Navigator: Ctrl-h/j/k/l to move between nvim splits and tmux panes
 vim.pack.add({ "https://github.com/christoomey/vim-tmux-navigator" })
+
+-- Obsession: :Obsess starts recording a project's Session.vim and keeps it current,
+-- so tmux-resurrect can reopen Neovim with the same buffers and splits
+vim.pack.add({ "https://github.com/tpope/vim-obsession" })

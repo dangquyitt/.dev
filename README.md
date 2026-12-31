@@ -28,7 +28,7 @@ git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
 ~/.config/tmux/plugins/tpm/bin/install_plugins
 ```
 
-In Neovim, run `make` in the `telescope-fzf-native.nvim` plugin directory, then install formatters from `:Mason`.
+In Neovim, install formatters from `:Mason`.
 
 ## Usage
 
