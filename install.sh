@@ -6,7 +6,7 @@
 # whichever are not installed yet. Each is installed the way its README documents.
 set -euo pipefail
 
-CONFIGS=(ghostty mise nvim tmux)
+CONFIGS=(ghostty mise nvim tmux tuicr)
 
 # "<path in repo>:<path under $HOME>"
 HOME_LINKS=(

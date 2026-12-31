@@ -5,7 +5,7 @@
 # CONFIGS and HOME_LINKS must match the lists in install.sh.
 set -euo pipefail
 
-CONFIGS=(ghostty mise nvim tmux)
+CONFIGS=(ghostty mise nvim tmux tuicr)
 
 # "<path in repo>:<path under $HOME>"
 HOME_LINKS=(

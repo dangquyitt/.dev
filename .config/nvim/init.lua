@@ -442,6 +442,11 @@ vim.keymap.set("n", "<leader>gg", function()
 	Snacks.lazygit()
 end, { desc = "Open LazyGit" })
 
+-- tuicr: pick uncommitted changes, commits or a pull request to review with <leader>gr
+vim.keymap.set("n", "<leader>gr", function()
+	Snacks.terminal.open({ "tuicr" })
+end, { desc = "Review with tuicr" })
+
 -- [[ Plugins: statusline ]]
 
 -- Lualine: statusline

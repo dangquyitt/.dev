@@ -21,6 +21,7 @@ codex = "latest"
 # Search and Git
 ripgrep = "latest"
 lazygit = "latest"
+"github:agavra/tuicr" = "latest"
 
 # Halte
 "github:dangquyitt/halte" = "latest"
