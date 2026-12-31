@@ -13,7 +13,7 @@ Dotfiles for macOS and Linux: Neovim, Ghostty, mise, tmux, zsh.
 ## Install
 
 Requires Git, Zsh, curl, unzip, Make, a C compiler and [mise](https://github.com/jdx/mise).
-Optional: [Ghostty](https://github.com/ghostty-org/ghostty) and a [Nerd Font](https://github.com/ryanoasis/nerd-fonts) 3.3+.
+Optional: [Ghostty](https://github.com/ghostty-org/ghostty), a [Nerd Font](https://github.com/ryanoasis/nerd-fonts) 3.3+ and [ImageMagick](https://github.com/ImageMagick/ImageMagick) (images other than PNG in Neovim).
 
 ```sh
 git clone https://github.com/dangquyitt/.dev.git ~/.dev && ~/.dev/install.sh

@@ -430,6 +430,16 @@ vim.pack.add({
 })
 require("render-markdown").setup({})
 
+-- [[ Plugins: images & indent guides ]]
+
+-- Snacks: show images in image files and Markdown, and indent guides in code.
+-- Image formats other than PNG need ImageMagick.
+vim.pack.add({ "https://github.com/folke/snacks.nvim" })
+require("snacks").setup({
+	image = { enabled = true },
+	indent = { enabled = true },
+})
+
 -- [[ Plugins: statusline ]]
 
 -- Lualine: statusline
